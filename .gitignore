@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# BlueDesk local and sensitive files
+.env.*
+!.env.example
+*.sqlite3
+/staticfiles/
+/media/
+.vscode/
