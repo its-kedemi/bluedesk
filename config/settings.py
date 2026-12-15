@@ -1,3 +1,24 @@
+import os
+from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+import dj_database_url
+
+ALLOWED_HOSTS = [
+    "bluedesk.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://bluedesk.onrender.com",
+]
+
+render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{render_hostname}")
+
 """
 from django.core.exceptions import ImproperlyConfigured
 
@@ -11,10 +32,6 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-import os
-
-import dj_database_url
-from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
